@@ -6,6 +6,10 @@ import MemeImageCarousel from "@/components/dashboard/meme-image-carousel";
 import TrendingHashtags from "@/components/dashboard/trending-hashtags";
 import AIInsights from "@/components/dashboard/ai-insights";
 import FilterControls from "@/components/dashboard/filter-controls";
+import StoryMode from "@/components/dashboard/story-mode";
+import GuidedTour from "@/components/dashboard/guided-tour";
+import NarrativeInsights from "@/components/dashboard/narrative-insights";
+import TrendSpotlight from "@/components/dashboard/trend-spotlight";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { mockPerformanceMetrics } from "@/lib/mock-data";
@@ -17,28 +21,50 @@ export default function Dashboard() {
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Dashboard Header */}
-        <div className="mb-8">
+        <div id="dashboard-header" className="mb-8">
           <h2 className="text-3xl font-bold text-slate-900 mb-2">Meme Trends Dashboard</h2>
           <p className="text-slate-600">Track viral content and analyze meme performance in real-time</p>
         </div>
 
         {/* Filter Controls */}
-        <FilterControls />
+        <div id="filter-controls">
+          <FilterControls />
+        </div>
 
         {/* Stats Overview */}
-        <StatsOverview />
+        <div id="stats-overview">
+          <StatsOverview />
+        </div>
 
         {/* Animated Line Chart - Full Width */}
-        <div className="mb-8">
+        <div id="animated-chart" className="mb-8">
           <AnimatedLineChart />
         </div>
 
         {/* Main Dashboard Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-          <MemePopularityChart />
-          <MemeImageCarousel />
-          <TrendingHashtags />
-          <AIInsights />
+          <div id="popularity-chart">
+            <MemePopularityChart />
+          </div>
+          <div id="meme-carousel">
+            <MemeImageCarousel />
+          </div>
+          <div id="trending-hashtags">
+            <TrendingHashtags />
+          </div>
+          <div id="ai-insights">
+            <AIInsights />
+          </div>
+        </div>
+
+        {/* Storytelling and Insights Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+          <div id="narrative-insights">
+            <NarrativeInsights />
+          </div>
+          <div id="trend-spotlight">
+            <TrendSpotlight />
+          </div>
         </div>
 
         {/* Additional Analytics Section */}
@@ -80,6 +106,10 @@ export default function Dashboard() {
           </CardContent>
         </Card>
       </main>
+
+      {/* Interactive Features */}
+      <StoryMode />
+      <GuidedTour />
     </div>
   );
 }

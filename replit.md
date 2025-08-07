@@ -9,6 +9,10 @@ The project follows a modern monorepo structure with a React frontend, Express.j
 - **Social Media Hashtag Data**: Integrated Apify API for trending hashtag analytics from Instagram, TikTok, and YouTube  
 - **Real-time Data Fetching**: Implemented automatic refresh intervals for live data updates
 - **Enhanced Error Handling**: Added loading states and fallback data for improved user experience
+- **Interactive Storytelling**: Added Story Mode with guided narratives and automated progression through key insights
+- **Guided Tours**: Implemented step-by-step guided tours with interactive tooltips and contextual help
+- **Narrative Insights**: Created detailed story-driven analytics with expandable insights and contextual explanations
+- **Trend Spotlight**: Added focused trend analysis with timeline visualization and platform distribution tracking
 
 # User Preferences
 
