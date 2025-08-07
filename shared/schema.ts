@@ -54,3 +54,41 @@ export const apifyHashtagResponseSchema = z.object({
 
 export type ImgflipResponse = z.infer<typeof imgflipResponseSchema>;
 export type ApifyHashtagResponse = z.infer<typeof apifyHashtagResponseSchema>;
+
+// Dashboard filter types
+export const dashboardFiltersSchema = z.object({
+  year: z.string().optional(),
+  platform: z.enum(['all', 'instagram', 'tiktok', 'youtube']).default('all'),
+  category: z.string().optional(),
+  region: z.string().optional(),
+  hashtag: z.string().optional(),
+});
+
+export type DashboardFilters = z.infer<typeof dashboardFiltersSchema>;
+
+// Time series data for animated charts
+export const timeSeriesDataSchema = z.object({
+  timestamp: z.string(),
+  value: z.number(),
+  label: z.string(),
+  category: z.string().optional(),
+});
+
+export type TimeSeriesData = z.infer<typeof timeSeriesDataSchema>;
+
+// Enhanced meme data with metadata
+export const enhancedMemeDataSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  url: z.string(),
+  category: z.string(),
+  platform: z.string(),
+  region: z.string(),
+  year: z.string(),
+  popularity_score: z.number(),
+  engagement_rate: z.number(),
+  hashtags: z.array(z.string()),
+  time_series: z.array(timeSeriesDataSchema),
+});
+
+export type EnhancedMemeData = z.infer<typeof enhancedMemeDataSchema>;

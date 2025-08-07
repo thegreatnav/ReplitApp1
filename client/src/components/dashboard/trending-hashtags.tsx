@@ -1,13 +1,16 @@
-import { TrendingUp, Loader2, Instagram, Youtube } from "lucide-react";
+import { TrendingUp, Loader2, Instagram, Youtube, Hash } from "lucide-react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useQuery } from "@tanstack/react-query";
+import { useDashboard } from "@/contexts/DashboardContext";
 import type { HashtagData } from "@shared/schema";
 
 const additionalTags = ["#funny", "#cats", "#monday", "#work"];
 
 export default function TrendingHashtags() {
+  const { filters, setFilters } = useDashboard();
+  
   // Fetch trending hashtags from Apify API
   const { data: hashtagData, isLoading, error } = useQuery<{ hashtags: HashtagData[] }>({
     queryKey: ['/api/hashtags/trending'],
@@ -15,6 +18,10 @@ export default function TrendingHashtags() {
   });
 
   const hashtags = hashtagData?.hashtags || [];
+
+  const handleHashtagClick = (hashtag: string) => {
+    setFilters({ hashtag });
+  };
 
   const getSizeClass = (count: number) => {
     if (count > 20000) return 'text-2xl font-bold text-primary-500';
@@ -88,10 +95,22 @@ export default function TrendingHashtags() {
         <div className="space-y-4">
           {hashtags.slice(0, 6).map((tag, index) => {
             const PlatformIcon = getPlatformIcon(tag.platform);
+            const isSelected = filters.hashtag === tag.hashtag;
             return (
-              <div key={index} className="flex items-center justify-between">
+              <div 
+                key={index} 
+                className={`flex items-center justify-between p-2 rounded-lg cursor-pointer transition-all hover:bg-primary-50 ${
+                  isSelected ? 'bg-primary-100 border border-primary-200' : 'hover:shadow-sm'
+                }`}
+                onClick={() => handleHashtagClick(tag.hashtag)}
+              >
                 <div className="flex items-center space-x-3">
-                  <span className={getSizeClass(tag.count)}>{tag.hashtag}</span>
+                  <div className="flex items-center space-x-2">
+                    {isSelected && <Hash className="text-primary-600" size={14} />}
+                    <span className={`${getSizeClass(tag.count)} ${isSelected ? 'text-primary-700' : ''}`}>
+                      {tag.hashtag}
+                    </span>
+                  </div>
                   <div className="flex items-center space-x-1 text-sm text-slate-600">
                     <PlatformIcon className="text-accent-green" size={16} />
                     <span>{tag.growth_rate ? `+${tag.growth_rate}%` : '+0%'}</span>
@@ -99,7 +118,7 @@ export default function TrendingHashtags() {
                 </div>
                 <div className="flex items-center space-x-2">
                   <span className="text-sm font-medium text-slate-900">{tag.count.toLocaleString()}</span>
-                  <Badge variant="outline" className="text-xs">
+                  <Badge variant={isSelected ? "default" : "outline"} className="text-xs">
                     {tag.platform}
                   </Badge>
                 </div>

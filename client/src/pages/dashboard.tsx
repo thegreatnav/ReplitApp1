@@ -1,9 +1,11 @@
 import Header from "@/components/layout/header";
 import StatsOverview from "@/components/dashboard/stats-overview";
 import MemePopularityChart from "@/components/dashboard/meme-popularity-chart";
+import AnimatedLineChart from "@/components/dashboard/animated-line-chart";
 import MemeImageCarousel from "@/components/dashboard/meme-image-carousel";
 import TrendingHashtags from "@/components/dashboard/trending-hashtags";
 import AIInsights from "@/components/dashboard/ai-insights";
+import FilterControls from "@/components/dashboard/filter-controls";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { mockPerformanceMetrics } from "@/lib/mock-data";
@@ -20,8 +22,16 @@ export default function Dashboard() {
           <p className="text-slate-600">Track viral content and analyze meme performance in real-time</p>
         </div>
 
+        {/* Filter Controls */}
+        <FilterControls />
+
         {/* Stats Overview */}
         <StatsOverview />
+
+        {/* Animated Line Chart - Full Width */}
+        <div className="mb-8">
+          <AnimatedLineChart />
+        </div>
 
         {/* Main Dashboard Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
