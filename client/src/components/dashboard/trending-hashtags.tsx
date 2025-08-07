@@ -1,28 +1,83 @@
-import { TrendingUp } from "lucide-react";
+import { TrendingUp, Loader2, Instagram, Youtube } from "lucide-react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { mockHashtags } from "@/lib/mock-data";
+import { useQuery } from "@tanstack/react-query";
+import type { HashtagData } from "@shared/schema";
 
 const additionalTags = ["#funny", "#cats", "#monday", "#work"];
 
 export default function TrendingHashtags() {
-  const getSizeClass = (size: string) => {
-    switch (size) {
-      case 'large': return 'text-2xl font-bold text-primary-500';
-      case 'medium': return 'text-xl font-semibold text-secondary-500';
-      case 'small': return 'text-base font-medium text-accent-amber';
-      default: return 'text-base font-medium text-slate-600';
+  // Fetch trending hashtags from Apify API
+  const { data: hashtagData, isLoading, error } = useQuery<{ hashtags: HashtagData[] }>({
+    queryKey: ['/api/hashtags/trending'],
+    refetchInterval: 10 * 60 * 1000, // Refetch every 10 minutes
+  });
+
+  const hashtags = hashtagData?.hashtags || [];
+
+  const getSizeClass = (count: number) => {
+    if (count > 20000) return 'text-2xl font-bold text-primary-500';
+    if (count > 10000) return 'text-xl font-semibold text-secondary-500';
+    return 'text-base font-medium text-accent-amber';
+  };
+
+  const getPlatformIcon = (platform: string) => {
+    switch (platform) {
+      case 'instagram': return Instagram;
+      case 'youtube': return Youtube;
+      case 'tiktok': return TrendingUp;
+      default: return TrendingUp;
     }
   };
   
+  if (isLoading) {
+    return (
+      <Card className="hover:shadow-md transition-shadow animate-fade-in">
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-lg font-semibold text-slate-900">Trending Hashtags</h3>
+              <p className="text-slate-600 text-sm">Loading trending data...</p>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="h-64 flex items-center justify-center">
+            <Loader2 className="animate-spin text-slate-400" size={32} />
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (error || hashtags.length === 0) {
+    return (
+      <Card className="hover:shadow-md transition-shadow animate-fade-in">
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-lg font-semibold text-slate-900">Trending Hashtags</h3>
+              <p className="text-slate-600 text-sm">Unable to load hashtag data</p>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="h-64 flex items-center justify-center">
+            <p className="text-slate-500">Failed to load trending hashtags</p>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
   return (
     <Card className="hover:shadow-md transition-shadow animate-fade-in">
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-lg font-semibold text-slate-900">Trending Hashtags</h3>
-            <p className="text-slate-600 text-sm">Popular tags this week</p>
+            <p className="text-slate-600 text-sm">Popular tags from social media</p>
           </div>
           <Button variant="ghost" className="text-primary-600 hover:text-primary-700 text-sm font-medium">
             View All
@@ -31,18 +86,26 @@ export default function TrendingHashtags() {
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
-          {mockHashtags.map((tag, index) => (
-            <div key={index} className="flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <span className={getSizeClass(tag.size)}>{tag.name}</span>
-                <div className="flex items-center space-x-1 text-sm text-slate-600">
-                  <TrendingUp className="text-accent-green" size={16} />
-                  <span>{tag.growth}</span>
+          {hashtags.slice(0, 6).map((tag, index) => {
+            const PlatformIcon = getPlatformIcon(tag.platform);
+            return (
+              <div key={index} className="flex items-center justify-between">
+                <div className="flex items-center space-x-3">
+                  <span className={getSizeClass(tag.count)}>{tag.hashtag}</span>
+                  <div className="flex items-center space-x-1 text-sm text-slate-600">
+                    <PlatformIcon className="text-accent-green" size={16} />
+                    <span>{tag.growth_rate ? `+${tag.growth_rate}%` : '+0%'}</span>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <span className="text-sm font-medium text-slate-900">{tag.count.toLocaleString()}</span>
+                  <Badge variant="outline" className="text-xs">
+                    {tag.platform}
+                  </Badge>
                 </div>
               </div>
-              <span className="text-sm font-medium text-slate-900">{tag.mentions}</span>
-            </div>
-          ))}
+            );
+          })}
         </div>
         
         <div className="mt-6 p-4 bg-slate-50 rounded-lg">

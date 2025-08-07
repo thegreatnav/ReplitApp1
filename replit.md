@@ -4,6 +4,12 @@ This is a **Meme Analytics Dashboard** application built as a full-stack web app
 
 The project follows a modern monorepo structure with a React frontend, Express.js backend, and PostgreSQL database using Drizzle ORM for type-safe database operations.
 
+## Recent Updates (August 2025)
+- **Dynamic API Integration**: Connected to Imgflip API for real meme template data
+- **Social Media Hashtag Data**: Integrated Apify API for trending hashtag analytics from Instagram, TikTok, and YouTube  
+- **Real-time Data Fetching**: Implemented automatic refresh intervals for live data updates
+- **Enhanced Error Handling**: Added loading states and fallback data for improved user experience
+
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
@@ -55,6 +61,13 @@ Preferred communication style: Simple, everyday language.
 - Component organization follows feature-based structure within dashboard modules
 
 # External Dependencies
+
+## API Services
+- **Imgflip API**: Free meme template and image data (no authentication required)
+- **Apify API**: Social media hashtag research and trending data extraction
+  - Requires APIFY_API_KEY environment variable
+  - Supports Instagram, TikTok, and YouTube hashtag analytics
+  - Fallback mock data provided when API unavailable
 
 ## Database Services
 - **Neon Database**: Serverless PostgreSQL hosting
